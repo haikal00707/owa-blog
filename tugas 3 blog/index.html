@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT Trijaya Tirta Mustika</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#e9ecef;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+/* HEADER */
+.topbar{
+    background:#082446;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#1f7ae0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.logo-text h2{
+    font-size:18px;
+}
+
+.logo-text p{
+    font-size:12px;
+    color:#cfd8e3;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+nav a:hover,
+nav a.active{
+    background:rgba(255,255,255,.15);
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#072445,#1f5d9f);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.badge{
+    display:inline-block;
+    background:#2c6db4;
+    padding:8px 18px;
+    border-radius:20px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    color:#dce5ef;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 30px;
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+}
+
+/* CONTENT */
+.content{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+.section-title{
+    margin-bottom:15px;
+    font-size:20px;
+    color:#333;
+}
+
+.articles{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #ddd;
+    box-shadow:0 2px 5px rgba(0,0,0,.05);
+}
+
+.card-image{
+    height:170px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:50px;
+}
+
+.blue{
+    background:linear-gradient(135deg,#103a70,#2c6db4);
+}
+
+.green{
+    background:linear-gradient(135deg,#137d3b,#1fa44f);
+}
+
+.card-body{
+    padding:15px;
+}
+
+.tag{
+    display:inline-block;
+    background:#2c6db4;
+    color:white;
+    font-size:12px;
+    padding:5px 10px;
+    border-radius:15px;
+    margin-bottom:10px;
+}
+
+.card-date{
+    color:#888;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.card-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+    cursor: pointer;
+}
+
+.card-text{
+    color:#666;
+    line-height:1.6;
+}
+
+/* SIDEBAR */
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.box{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:18px;
+}
+
+.box h3{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.box ul{
+    list-style:none;
+}
+
+.box li{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.category{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.category span{
+    background:#e7f0fb;
+    color:#2563eb;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+.gallery-item {
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ddd;
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PAGE SECTIONS */
+.page-section {
+    display: none;
+}
+.active-section {
+    display: block;
+}
+
+/* FOOTER */
+footer{
+    background:#082446;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:14px;
+}
+
+@media(max-width:900px){
+
+.content{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:30px;
+}
+
+.topbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+.card-image-img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    display:block;
+}
+
+.card{
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="logo">
+            <div class="logo-circle">OWA</div>
+            <div class="logo-text">
+                <h2>PT Trijaya Tirta Mustika</h2>
+                <p>OWA Group - Underwater Services</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" onclick="showPage('home')">Beranda</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('profil')">Profil</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('berita')">Berita</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('galeri')">Galeri</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <section class="hero" id="hero-section">
+        <div class="badge">OWA GROUP • UNDERWATER SERVICES</div>
+        <h1>Zero Incident Strategy 2026</h1>
+        <p>
+            Membangun Budaya Keselamatan Kerja Bawah Laut Menuju Operasi yang Aman,
+            Profesional, dan Berstandar Internasional.
+        </p>
+        <a href="#" class="btn" onclick="showPage('berita')">Lihat Program Kampanye →</a>
+    </section>
+
+    <div class="content">
+        <!-- MAIN CONTENT AREA -->
+        <div id="main-content">
+            
+            <!-- HOME SECTION -->
+            <div id="home" class="page-section active-section">
+                <h2 class="section-title">Highlight Utama</h2>
+                <div class="articles">
+                    <div class="card" onclick="readArticle('qhse')">
+                        <img src="foto/brosur tanpa 5w1h.jfif" alt="QHSE Campaign" class="card-image-img">
+                        <div class="card-body">
+                            <span class="tag">QHSE</span>
+                            <div class="card-date">1 Mei 2026</div>
+                            <div class="card-title">Peluncuran QHSE Safety Campaign 2026</div>
+                            <div class="card-text">Klik untuk membaca detail kampanye keselamatan kerja tahunan kami.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFIL SECTION -->
+            <div id="profil" class="page-section">
+                <h2 class="section-title">Profil Perusahaan</h2>
+                <div class="box">
+                    <p><strong>PT Trijaya Tirta Mustika (OWA Indonesia)</strong> adalah anak perusahaan dari <strong>Ocean Works Asia Pte. Ltd.</strong>, penyedia layanan bawah air global yang berkomitmen pada standar keselamatan dan profesionalisme tertinggi.</p>
+                    <br>
+                    <h3>Informasi Korporat</h3>
+                    <ul style="list-style:none; padding-left:0;">
+                        <li><strong>Managing Director:</strong> Ryosuke Kimura</li>
+                        <li><strong>Tanggal Pendirian:</strong> 29 November 2004</li>
+                        <li><strong>Kantor Pusat Internasional:</strong> Singapura</li>
+                    </ul>
+                    <br>
+                    <h3>Layanan Kami (Services)</h3>
+                    <ul style="list-style:none; padding-left:0;">
+                        <li>• <strong>Construction:</strong> Konstruksi bawah laut profesional.</li>
+                        <li>• <strong>IMR:</strong> Inspection, Maintenance, and Repair.</li>
+                        <li>• <strong>Machinery:</strong> Penyediaan alat berat bawah air.</li>
+                        <li>• <strong>Engineering:</strong> Solusi teknik kelautan terpadu.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BERITA SECTION -->
+            <div id="berita" class="page-section">
+                <h2 class="section-title">Berita & Artikel</h2>
+                <div class="articles">
+                    <div class="card" onclick="readArticle('qhse')">
+                        <img src="foto/brosur tanpa 5w1h.jfif" alt="QHSE" class="card-image-img">
+                        <div class="card-body">
+                            <span class="tag">QHSE</span>
+                            <div class="card-title">Peluncuran QHSE Safety Campaign 2026</div>
+                            <p class="card-text">Program tahunan untuk memastikan keamanan operasional...</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="readArticle('profil-p')">
+                        <img src="foto/brosur 1.jpg" alt="Profil" class="card-image-img">
+                        <div class="card-body">
+                            <span class="tag">Profil</span>
+                            <div class="card-title">Mengenal Standar IMCA di Perusahaan</div>
+                            <p class="card-text">Bagaimana kami menerapkan standar internasional dalam setiap proyek.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALERI SECTION -->
+            <div id="galeri" class="page-section">
+                <h2 class="section-title">Galeri Operasional</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="foto/brosur 1.jpg" alt="Galeri 1"></div>
+                    <div class="gallery-item"><img src="foto/brosur tanpa 5w1h.jfif" alt="Galeri 2"></div>
+                    <div class="gallery-item"><div style="padding:20px; text-align:center;">Foto Proyek 3</div></div>
+                    <div class="gallery-item"><div style="padding:20px; text-align:center;">Foto Proyek 4</div></div>
+                </div>
+            </div>
+
+            <!-- DETAIL ARTIKEL SECTION -->
+            <div id="detail-artikel" class="page-section">
+                <button onclick="showPage('berita')" style="margin-bottom:10px; cursor:pointer;">← Kembali ke Berita</button>
+                <div id="isi-artikel" class="box">
+                    <!-- Konten dinamis dari JS -->
+                </div>
+            </div>
+
+        </div> <!-- End main-content -->
+
+        <div class="sidebar">
+            <div class="box">
+                <h3>📞 Hubungi Kami</h3>
+                <ul style="list-style:none; font-size:13px; line-height:1.6;">
+                    <li><strong>Indonesia - Jakarta Office:</strong></li>
+                    <li>CIBIS Eight #5-10, CIBIS Park, Jl. TB Simatupang No.2, Cilandak, Jakarta Selatan 12560</li>
+                    <li>TEL. +62-21-7884-1129</li>
+                    <li style="margin-top:10px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.88289456245!2d106.80918737586526!3d-6.279177893709669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f21f1d18727f%3A0x6331a61048809489!2sCIBIS%20Eight!5e0!3m2!1sen!2sid!4v1717228800000!5m2!1sen!2sid" width="100%" height="150" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy"></iframe>
+                    </li>
+                    <hr style="margin:15px 0; border:0; border-top:1px solid #eee;">
+                    <li><strong>Singapore HQ:</strong></li>
+                    <li>Ocean Works Asia Pte. Ltd.</li>
+                    <li>13 Jalan Terusan, Blk 6 Level 4 Singapore 619293</li>
+                    <li>Tel: +65-6570-5088</li>
+                    <hr style="margin:15px 0; border:0; border-top:1px solid #eee;">
+                    <li><strong>Email & Web:</strong></li>
+                    <li>info@owa.com.sg</li>
+                    <li>www.owa.com.sg</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>Kategori</h3>
+
+                <div class="category">
+                    <span>QHSE</span>
+                    <span>Diving</span>
+                    <span>ROV</span>
+                    <span>Safety</span>
+                    <span>Offshore</span>
+                    <span>IMCA</span>
+                </div>
+            </div>
+
+            <div class="box">
+                <h3>Standar Kami</h3>
+
+                <ul>
+                    <li>✓ IMCA Certified</li>
+                    <li>✓ Zero Incident Strategy 2026</li>
+                    <li>✓ International Marine Standard</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 PT Trijaya Tirta Mustika — OWA Group |
+        "Safety By Choice, Quality By Pride, Sustainability By Action"
+    </footer>
+
+</div>
+
+<script>
+    // Fungsi navigasi halaman
+    function showPage(pageId) {
+        // Sembunyikan semua section
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(s => s.classList.remove('active-section'));
+        
+        // Tampilkan yang dipilih
+        document.getElementById(pageId).classList.add('active-section');
+        
+        // Update status menu aktif
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => link.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Tampilkan/Sembunyikan Hero hanya di Beranda
+        const hero = document.getElementById('hero-section');
+        hero.style.display = (pageId === 'home') ? 'block' : 'none';
+    }
+
+    // Data Artikel Sederhana
+    const dataArtikel = {
+        'qhse': {
+            title: "Peluncuran QHSE Safety Campaign 2026",
+            content: "PT Trijaya Tirta Mustika resmi meluncurkan program kampanye keselamatan kerja tahunan. Fokus utama tahun 2026 adalah 'Zero Incident' di mana setiap penyelam dan kru ROV wajib mengikuti protokol standar internasional. Kami berkomitmen untuk menjaga lingkungan kerja yang aman dan efisien bagi seluruh stakeholder."
+        },
+        'profil-p': {
+            title: "Mengenal Standar IMCA di Perusahaan",
+            content: "IMCA (International Marine Contractors Association) adalah standar global. Dengan sertifikasi ini, PT Trijaya Tirta Mustika menjamin bahwa setiap prosedur inspeksi bawah laut, perbaikan pipa, dan survei teknis dilakukan oleh tenaga profesional yang tersertifikasi secara internasional."
+        }
+    };
+
+    // Fungsi Membaca Artikel
+    function readArticle(id) {
+        const artikel = dataArtikel[id];
+        if(artikel) {
+            const detailBox = document.getElementById('isi-artikel');
+            detailBox.innerHTML = `
+                <h2 style="margin-bottom:15px;">${artikel.title}</h2>
+                <p style="line-height:1.8; color:#444;">${artikel.content}</p>
+                <br>
+                <p><em>Diterbitkan oleh: QHSE Department PT TTM</em></p>
+            `;
+            showPage('detail-artikel');
+        }
+    }
+</script>
+
+</body>
+</html>
